@@ -1,0 +1,45 @@
+openapi: 3.0.0
+info:
+  title: pr11
+  version: "1.0"
+paths:
+  /api/v1/notes:
+    get:
+      summary: Список заметок
+      responses:
+        "200": {description: OK}
+    post:
+      summary: Создать заметку
+      responses:
+        "201": {description: Created}
+  /api/v1/notes/{id}:
+    get:
+      summary: Получить заметку
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer}
+      responses:
+        "200": {description: OK}
+        "404": {description: Not Found}
+    patch:
+      summary: Обновить заметку
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer}
+      responses:
+        "200": {description: OK}
+        "404": {description: Not Found}
+    delete:
+      summary: Удалить заметку
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer}
+      responses:
+        "204": {description: No Content}
+        "404": {description: Not Found}
